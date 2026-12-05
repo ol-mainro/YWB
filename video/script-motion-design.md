@@ -256,6 +256,15 @@ Rendus :
 - `renders/ywb-titres-alpha.webm` — titres seuls, fond transparent, léger (versionné) ;
 - `renders/ywb-titres-alpha.mov` — titres seuls, ProRes 4444 (≈ 400 Mo, non versionné : à régénérer avec le script).
 
+## 5 quinquies. Modifier les titres dans l'application HyperFrames
+
+Chaque titre est un bloc de texte unique, déclaré comme **variable** de sa scène (`data-var-text` + `data-composition-variables` sur la racine de la scène). Libellés : « Scène N · texte ».
+
+- **Où :** dans l'application de bureau HyperFrames, sélectionner la scène, puis modifier le texte dans le panneau des variables (ou directement sur le bloc).
+- **Animation :** chaque bloc apparaît en entier (flou → net) au moment où la voix dit son premier mot (`data-t`). Les mots forts gardent leurs effets (épaississement, « INVERSÉ » qui se retourne, « PEU » qui tombe…).
+- **Mots en couleur :** un mot accentué au milieu d'une ligne (« PLUS », « CRAQUÉ ») est un bloc séparé, modifiable lui aussi.
+- **Attention :** modifier un titre ne change pas la voix off. Pour changer la phrase dite, régénérer le bloc de voix de la scène (`scripts/voix.py`).
+
 ## 6. Questions ouvertes
 
 - **Durée :** la nouvelle phrase porte le clip à 66,4 s. On garde, ou on revient à 60 s (resserrer les pauses de la voix, accélérer légèrement, ou couper une phrase) ?
@@ -276,3 +285,4 @@ Rendus :
 - **v0.7** — acte 1 : « L'âge augmente. On augmente les efforts. Pour toujours moins d'effets. » ; ouverture de l'acte 2 : « Pourtant, le corps des plus de 40 ans ne fonctionne plus comme à 20. En vrai, c'est exactement l'inverse. » (voix, scènes 3 et 4, minutage).
 - **v0.8** — images de `images-sources/` incrustées : scène 1 (formule ancestrale), scène 6 (danse mystique, homme qui pleure), scène 7 (homme qui pleure, testostérone booster), scène 8 (logo illustré à la place du logo typographique). Rendu complet régénéré.
 - **v0.9** — voix off découpée en un bloc par scène (`assets/voix/`, `scripts/voix.py`) : une phrase modifiée ne régénère que son bloc, et les scènes suivantes se recalent automatiquement.
+- **v1.0** — titres modifiables dans l'application HyperFrames : un bloc de texte par titre, déclaré en variable, animé en entier sur le premier mot de la voix (au lieu du mot à mot). Rendus MP4 et titres transparents régénérés.
